@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Đề Thi Trắc Nghiệm - Phương Pháp Newton</title>
+
+<!-- MathJax -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  }
+};
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f5fa;
+    color:#222;
+}
+
+header{
+    background:linear-gradient(135deg,#003366,#0077cc);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    margin:0;
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:20px;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.score-box{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:white;
+    padding:15px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+    font-size:22px;
+    font-weight:bold;
+    color:#003366;
+}
+
+.section-title{
+    margin-top:40px;
+    background:#003366;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    font-size:26px;
+}
+
+.question-card{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question-title{
+    font-size:20px;
+    font-weight:bold;
+    color:#003366;
+    margin-bottom:15px;
+}
+
+.option{
+    background:#eef4ff;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#dbe9ff;
+}
+
+.correct{
+    background:#c8ffd7 !important;
+    border:2px solid #16a34a !important;
+}
+
+.wrong{
+    background:#ffd4d4 !important;
+    border:2px solid #dc2626 !important;
+}
+
+.disabled{
+    pointer-events:none;
+}
+
+.explanation{
+    margin-top:15px;
+    background:#f9fbff;
+    border-left:5px solid #0077cc;
+    padding:15px;
+    border-radius:10px;
+    display:none;
+}
+
+.tip{
+    margin-top:10px;
+    background:#fff7d6;
+    border-left:5px solid orange;
+    padding:10px;
+    border-radius:8px;
+}
+
+.download-btn{
+    display:inline-block;
+    background:#16a34a;
+    color:white;
+    padding:12px 20px;
+    text-decoration:none;
+    border-radius:10px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+footer{
+    margin-top:50px;
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ĐỀ THI TRẮC NGHIỆM TƯƠNG TÁC</h1>
+    <p>Chủ đề: PHƯƠNG PHÁP NEWTON</p>
+</header>
+
+<div class="container">
+
+<div class="score-box">
+Điểm hiện tại:
+<span id="score">0</span> / 20
+</div>
+
+<a class="download-btn" id="downloadBtn">
+📥 Download File HTML
+</a>
+
+<div class="section-title">
+20 CÂU TRẮC NGHIỆM PHƯƠNG PHÁP NEWTON
+</div>
+
+<div id="questions"></div>
+
+</div>
+
+<footer>
+<h2>
+“Newton không chỉ tìm nghiệm —
+mà còn tiến gần nghiệm bằng tiếp tuyến.”
+</h2>
+</footer>
+
+<script>
+
+const questions = [
+
+/* ========================= */
+/* LÝ THUYẾT */
+/* ========================= */
+
+{
+question:"Phương pháp Newton dùng để làm gì?",
+level:"Lý thuyết",
+options:[
+"Giải tích phân",
+"Tìm nghiệm gần đúng của phương trình",
+"Tính đạo hàm",
+"Tìm ma trận nghịch đảo"
+],
+answer:1,
+explanation:"Phương pháp Newton dùng để tìm nghiệm gần đúng của phương trình $f(x)=0$.",
+tip:"Nhớ: Newton = tìm nghiệm gần đúng."
+},
+
+{
+question:"Công thức lặp Newton là gì?",
+level:"Lý thuyết",
+options:[
+"$x_{n+1}=x_n-f(x_n)$",
+"$x_{n+1}=x_n+f(x_n)$",
+"$x_{n+1}=x_n-\\dfrac{f(x_n)}{f'(x_n)}$",
+"$x_{n+1}=\\dfrac{f(x_n)}{f'(x_n)}$"
+],
+answer:2,
+explanation:"Đây là công thức cốt lõi của Newton-Raphson.",
+tip:"Luôn có đạo hàm ở mẫu."
+},
+
+{
+question:"Trong phương pháp Newton, tiếp tuyến dùng để:",
+level:"Lý thuyết",
+options:[
+"Tính diện tích",
+"Tính tích phân",
+"Xấp xỉ đồ thị hàm số",
+"Tính ma trận"
+],
+answer:2,
+explanation:"Newton dùng đường tiếp tuyến để xấp xỉ nghiệm.",
+tip:"Hãy tưởng tượng tiếp tuyến cắt trục Ox."
+},
+
+{
+question:"Điều kiện quan trọng để Newton hoạt động tốt là:",
+level:"Lý thuyết",
+options:[
+"$f'(x) \\neq 0$",
+"$f(x)=0$ mọi nơi",
+"Hàm phải tuyến tính",
+"Đạo hàm bằng 0"
+],
+answer:0,
+explanation:"Nếu đạo hàm bằng 0 thì công thức Newton sẽ lỗi.",
+tip:"Kiểm tra mẫu số trước."
+},
+
+{
+question:"Phương pháp Newton còn gọi là:",
+level:"Lý thuyết",
+options:[
+"Euler",
+"Gauss",
+"Newton-Raphson",
+"Lagrange"
+],
+answer:2,
+explanation:"Tên đầy đủ là Newton-Raphson Method.",
+tip:"Thi trắc nghiệm thường hỏi tên khác."
+},
+
+/* ========================= */
+/* DỄ */
+/* ========================= */
+
+{
+question:"Cho $f(x)=x^2-4$. Tính $f'(x)$.",
+level:"Dễ",
+options:[
+"$2x$",
+"$x$",
+"$x^2$",
+"$4x$"
+],
+answer:0,
+explanation:"Đạo hàm của $x^2-4$ là $2x$.",
+tip:"Đạo hàm $x^n = nx^{n-1}$."
+},
+
+{
+question:"Cho $f(x)=x^2-9$, nghiệm đúng là:",
+level:"Dễ",
+options:[
+"$\\pm3$",
+"$\\pm2$",
+"$9$",
+"$0$"
+],
+answer:0,
+explanation:"$x^2=9 \\Rightarrow x=\\pm3$.",
+tip:"Đưa về căn bậc hai."
+},
+
+{
+question:"Cho $x_0=2$, $f(x)=x^2-2$. Tính $f(2)$.",
+level:"Dễ",
+options:[
+"0",
+"2",
+"4",
+"6"
+],
+answer:1,
+explanation:"$2^2-2=2$.",
+tip:"Thay trực tiếp vào hàm."
+},
+
+{
+question:"Cho $f(x)=x^2-2$, $f'(x)=2x$. Với $x_0=1$, tính bước Newton đầu tiên.",
+level:"Dễ",
+options:[
+"1.5",
+"2",
+"1",
+"0.5"
+],
+answer:0,
+explanation:"$x_1=1-\\frac{1^2-2}{2}=1+0.5=1.5$.",
+tip:"Làm tử trước rồi chia."
+},
+
+{
+question:"Phương pháp Newton hội tụ nhanh khi:",
+level:"Dễ",
+options:[
+"Điểm đầu gần nghiệm",
+"Điểm đầu rất xa",
+"$f'(x)=0$",
+"Hàm gián đoạn"
+],
+answer:0,
+explanation:"Newton hoạt động rất tốt khi chọn điểm đầu gần nghiệm thật.",
+tip:"Guess ban đầu rất quan trọng."
+},
+
+/* ========================= */
+/* TRUNG BÌNH */
+/* ========================= */
+
+{
+question:"Cho $f(x)=x^3-2$, tính $f'(x)$.",
+level:"Trung bình",
+options:[
+"$3x^2$",
+"$2x$",
+"$x^2$",
+"$3x$"
+],
+answer:0,
+explanation:"Đạo hàm của $x^3$ là $3x^2$.",
+tip:"Nhớ quy tắc lũy thừa."
+},
+
+{
+question:"Cho $f(x)=x^2-5$, $x_0=2$. Tính $x_1$ theo Newton.",
+level:"Trung bình",
+options:[
+"2.25",
+"2.5",
+"1.5",
+"3"
+],
+answer:0,
+explanation:"$x_1=2-\\frac{4-5}{4}=2+0.25=2.25$.",
+tip:"Nếu tử âm thì sẽ cộng."
+},
+
+{
+question:"Nếu $f'(x_n)$ rất nhỏ thì:",
+level:"Trung bình",
+options:[
+"Newton ổn định hơn",
+"Bước nhảy có thể rất lớn",
+"Hội tụ tức thì",
+"Không ảnh hưởng"
+],
+answer:1,
+explanation:"Mẫu số nhỏ làm giá trị phân số lớn.",
+tip:"Mẫu nhỏ → nguy hiểm."
+},
+
+{
+question:"Cho $f(x)=e^x-1$, nghiệm là:",
+level:"Trung bình",
+options:[
+"$0$",
+"$1$",
+"$-1$",
+"$e$"
+],
+answer:0,
+explanation:"$e^0-1=0$.",
+tip:"Nhớ $e^0=1$."
+},
+
+{
+question:"Newton sử dụng kiến thức nào nhiều nhất?",
+level:"Trung bình",
+options:[
+"Tích phân",
+"Đạo hàm",
+"Ma trận",
+"Vector"
+],
+answer:1,
+explanation:"Tiếp tuyến cần đạo hàm.",
+tip:"Newton = đạo hàm."
+},
+
+/* ========================= */
+/* KHÓ */
+/* ========================= */
+
+{
+question:"Cho $f(x)=x^3-x-2$, $x_0=1.5$. Giá trị gần đúng của $x_1$ là:",
+level:"Khó",
+options:[
+"1.52",
+"1.80",
+"1.20",
+"2.10"
+],
+answer:0,
+explanation:"$f(1.5)=-0.125$, $f'(1.5)=5.75$, nên $x_1≈1.5217$.",
+tip:"Tính riêng tử và mẫu để tránh sai."
+},
+
+{
+question:"Nếu chọn điểm đầu quá xa nghiệm thì:",
+level:"Khó",
+options:[
+"Luôn hội tụ",
+"Có thể phân kỳ",
+"Luôn đúng",
+"Không ảnh hưởng"
+],
+answer:1,
+explanation:"Newton không đảm bảo hội tụ nếu guess ban đầu quá xa.",
+tip:"Điểm đầu quyết định thành công."
+},
+
+{
+question:"Cho $f(x)=\\cos x - x$. Phương pháp Newton dùng để:",
+level:"Khó",
+options:[
+"Tìm tích phân",
+"Tìm nghiệm giao điểm",
+"Tính ma trận",
+"Tính diện tích"
+],
+answer:1,
+explanation:"Ta cần tìm nghiệm của $\\cos x=x$.",
+tip:"Đưa mọi thứ về dạng $f(x)=0$."
+},
+
+{
+question:"Đạo hàm của $\\ln x$ là:",
+level:"Khó",
+options:[
+"$x$",
+"$1/x$",
+"$e^x$",
+"$\\ln x$"
+],
+answer:1,
+explanation:"$\\dfrac{d}{dx}(\\ln x)=\\dfrac1x$.",
+tip:"Log tự nhiên → nghịch đảo."
+},
+
+{
+question:"Cho $f(x)=x^2-10$, $x_0=3$. Giá trị gần đúng của $x_1$ là:",
+level:"Khó",
+options:[
+"3.1667",
+"2.5",
+"4",
+"3"
+],
+answer:0,
+explanation:"$x_1=3-\\frac{9-10}{6}=3+\\frac16≈3.1667$.",
+tip:"Khi tử âm → dấu trừ thành cộng."
+}
+
+];
+
+const container = document.getElementById("questions");
+
+let score = 0;
+
+questions.forEach((q,index)=>{
+
+const card = document.createElement("div");
+card.className = "question-card";
+
+card.innerHTML = `
+<div class="question-title">
+Câu ${index+1} (${q.level})
+</div>
+
+<div>${q.question}</div>
+
+<div class="options"></div>
+
+<div class="explanation">
+<strong>Đáp án đúng:</strong>
+${String.fromCharCode(65+q.answer)}
+
+<br><br>
+
+<strong>Giải thích:</strong>
+${q.explanation}
+
+<div class="tip">
+💡 <strong>Mẹo làm nhanh:</strong>
+${q.tip}
+</div>
+</div>
+`;
+
+const optionsDiv = card.querySelector(".options");
+const explanationDiv = card.querySelector(".explanation");
+
+q.options.forEach((opt,i)=>{
+
+const btn = document.createElement("div");
+
+btn.className = "option";
+
+btn.innerHTML = `<strong>${String.fromCharCode(65+i)}.</strong> ${opt}`;
+
+btn.onclick = ()=>{
+
+const allOptions = optionsDiv.querySelectorAll(".option");
+
+allOptions.forEach(o=>o.classList.add("disabled"));
+
+if(i===q.answer){
+
+btn.classList.add("correct");
+
+score++;
+
+document.getElementById("score").innerText = score;
+
+}else{
+
+btn.classList.add("wrong");
+
+allOptions[q.answer].classList.add("correct");
+
+}
+
+explanationDiv.style.display = "block";
+
+MathJax.typesetPromise();
+
+};
+
+optionsDiv.appendChild(btn);
+
+});
+
+container.appendChild(card);
+
+});
+
+MathJax.typesetPromise();
+
+/* DOWNLOAD */
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+
+const htmlContent = document.documentElement.outerHTML;
+
+const blob = new Blob([htmlContent],{type:"text/html"});
+
+const link = document.createElement("a");
+
+link.href = URL.createObjectURL(blob);
+
+link.download = "de_thi_newton_method.html";
+
+link.click();
+
+});
+
+</script>
+
+</body>
+</html>
